@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hover Instrument</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Courier;
+    font-size: 10vw;
+  }
+  span:hover {
+    color: blue;
+  }
+
+  div {
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <div>
+    <span id="h">h</span><span id="e">e</span><span id="l1">l</span><span id="l2">l</span><span id="o1">o</span>
+    <span id="w">w</span><span id="o2">o</span><span id="r">r</span><span id="l3">l</span><span id="d">d</span>
+  </div>
+
+<script>
+  // Load the sounds once (swap in your own files from the sounds folder)
+  const soundH = new Audio("sounds/h.wav");
+  const soundE = new Audio("sounds/e.wav");
+  const soundL = new Audio("sounds/l.wav");
+  const soundO = new Audio("sounds/o.wav");
+  const soundW = new Audio("sounds/w.wav");
+  const soundR = new Audio("sounds/r.wav");
+  const soundD = new Audio("sounds/d.wav");
+
+  // (currentTime = 0 rewinds the sound to the start, so it can play again right away)
+  document.getElementById("h").addEventListener("mouseenter", function () {
+    soundH.currentTime = 0;
+    soundH.play();
+  });
+
+  document.getElementById("e").addEventListener("mouseenter", function () {
+    soundE.currentTime = 0;
+    soundE.play();
+  });
+
+  document.getElementById("l1").addEventListener("mouseenter", function () {
+    soundL.currentTime = 0;
+    soundL.play();
+  });
+
+  document.getElementById("l2").addEventListener("mouseenter", function () {
+    soundL.currentTime = 0;
+    soundL.play();
+  });
+
+  document.getElementById("o1").addEventListener("mouseenter", function () {
+    soundO.currentTime = 0;
+    soundO.play();
+  });
+
+  document.getElementById("w").addEventListener("mouseenter", function () {
+    soundW.currentTime = 0;
+    soundW.play();
+  });
+
+  document.getElementById("o2").addEventListener("mouseenter", function () {
+    soundO.currentTime = 0;
+    soundO.play();
+  });
+
+  document.getElementById("r").addEventListener("mouseenter", function () {
+    soundR.currentTime = 0;
+    soundR.play();
+  });
+
+  document.getElementById("l3").addEventListener("mouseenter", function () {
+    soundL.currentTime = 0;
+    soundL.play();
+  });
+
+  document.getElementById("d").addEventListener("mouseenter", function () {
+    soundD.currentTime = 0;
+    soundD.play();
+  });
+</script>
+
+</body>
+</html>
