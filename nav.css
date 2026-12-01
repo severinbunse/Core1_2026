@@ -1,15 +1,8 @@
-/* Left-aligned site index (see nav.js).
-   The index is fixed, so the page content keeps its own styles
-   and stays centered in the viewport. */
 
-/* Always leave room for the scrollbar, so long pages (the syllabus)
-   are centered in the same place as short ones */
 html {
   scrollbar-gutter: stable;
 }
 
-/* Links within the site are black and not underlined;
-   links to other websites are blue and underlined */
 a {
   color: black;
   text-decoration: none;
@@ -20,7 +13,6 @@ a[href^="http"] {
   text-decoration: underline;
 }
 
-/* ...except in the index, where every link looks the same */
 .site-nav a[href^="http"] {
   color: black;
   text-decoration: none;
@@ -32,7 +24,7 @@ a[href^="http"] {
   left: 0;
   bottom: 0;
   width: max-content;
-  white-space: nowrap; /* the index is as wide as its longest line */
+  white-space: nowrap;
   padding: 24px;
   overflow-y: auto;
   font-size: 16px;
@@ -48,12 +40,11 @@ a[href^="http"] {
   margin-bottom: 24px;
 }
 
-/* Intro text: wraps to the width of the index instead of stretching it */
 .site-nav .site-intro {
   white-space: normal;
   width: 0;
   min-width: 100%;
-  margin-bottom: calc(24px + 1lh); /* one extra empty line before the projects */
+  margin-bottom: calc(24px + 1lh);
 }
 
 .site-nav .site-intro p {
@@ -85,24 +76,19 @@ a[href^="http"] {
   display: block;
 }
 
-/* Projects we haven't reached yet: one grey for the whole item */
 .site-nav [data-status="upcoming"] {
   color: #999;
 }
 
-/* In-class activities, nested under their assignment */
 .site-nav .activities {
   margin-top: 6px;
   padding-left: 12px;
-  border-left: 1px solid black;
 }
 
 .site-nav .activity {
   margin-bottom: 4px;
 }
 
-/* Readings: long titles don't widen the index; they end in "…" instead
-   (the full title shows on hover) */
 .site-nav .readings .activity {
   width: 0;
   min-width: 100%;
@@ -121,9 +107,6 @@ a[href^="http"] {
   text-decoration: none;
 }
 
-/* Student list: mirrors the index on the right.
-   The top padding lines "Students" up with "Assignments"
-   (24px padding + one line of title + 24px title margin). */
 .student-nav {
   left: auto;
   right: 0;
@@ -131,14 +114,10 @@ a[href^="http"] {
   padding-top: calc(48px + 1.25em);
 }
 
-/* Readings, below the projects: the same space above it
-   as between the course description and the projects */
 .site-nav .readings {
   margin-top: calc(24px + 1lh);
 }
 
-/* Projects and Readings open and close with a click on "+" / "–"
-   (on a project, its title is still a link to its page) */
 .site-nav summary {
   list-style: none;
   cursor: pointer;
@@ -156,13 +135,10 @@ a[href^="http"] {
   content: " \2013";
 }
 
-/* Syllabus and contact links, right below the readings */
 .site-nav .nav-links {
-  margin-top: 0; /* no gap: Syllabus is the next line after Readings */
+  margin-top: 0;
 }
 
-/* Narrower screens, down to phone size: the index stays on the left
-   and the content is centered in the space to its right, so they don't overlap */
 @media (min-width: 701px) and (max-width: 1500px) {
   body {
     display: grid;
@@ -186,7 +162,6 @@ a[href^="http"] {
   }
 }
 
-/* The menu button only shows on phones (see below) */
 .site-nav .nav-toggle {
   display: none;
   font: inherit;
@@ -197,13 +172,7 @@ a[href^="http"] {
   cursor: pointer;
 }
 
-/* Phones: the index becomes a menu at the top of the page.
-   The title and the button share the first line. Opening the menu
-   slides the line under it down to the bottom of the screen,
-   revealing the rest of the index */
 @media (max-width: 700px) {
-  /* The page content starts right below the menu, at the top
-     (the menu's closed height: one line of text, its padding and its line) */
   body {
     display: flex;
     flex-direction: column;
@@ -247,15 +216,10 @@ a[href^="http"] {
   .site-nav > :not(.site-title, .nav-toggle) {
     flex-basis: 100%;
   }
-  /* Closed, the rest of the index can't be reached with the keyboard either
-     (it hides only once the line has slid back up) */
   .site-nav:not(.open) > :not(.site-title, .nav-toggle) {
     visibility: hidden;
     transition: visibility 0s 0.8s;
   }
-  /* Opened, the course description starts where the page content does:
-     16px under the line, the same space as between the title and the line
-     (16px padding + 1px line + 16px) */
   .site-nav .site-intro {
     margin-top: 33px;
   }
@@ -269,19 +233,16 @@ a[href^="http"] {
   }
 }
 
-/* No sliding for people who have turned off animations on their device */
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) {
   .site-nav {
     transition: none;
   }
 }
 
-/* Neko, the cat (see oneko.js): 1.25x its original 32px */
 #oneko {
   transform: scale(1.25);
 }
 
-/* Note about Neko at the end of the index: smaller, and wraps like the intro */
 .site-nav .neko-note {
   font-size: 12px;
   white-space: normal;
@@ -290,14 +251,11 @@ a[href^="http"] {
   margin: 24px 0 0;
 }
 
-/* Its link is a link to another website, so it looks like one (blue, underlined) */
 .site-nav .neko-note a[href^="http"] {
   color: blue;
   text-decoration: underline;
 }
 
-/* Above phone size: the Neko note sits at the bottom of the window
-   (or below Syllabus and Contact, if the index is taller than the window) */
 @media (min-width: 701px) {
   #index {
     display: flex;
@@ -308,21 +266,17 @@ a[href^="http"] {
     margin-top: auto;
     padding-top: 24px;
   }
-  /* Full width of the index, so reading titles can use it */
   #index .readings {
     align-self: stretch;
   }
-  /* In a flex column these margins no longer merge with the next gap,
-     so drop them to keep the spacing the same as before */
   #index .site-intro p:last-child,
   #index .projects > .project:last-child {
     margin-bottom: 0;
   }
 }
 
-/* Participants in the intro: one name per line, right under the label */
 .site-nav .site-intro .participants-label {
-  margin-top: 1lh; /* one empty line after the course description */
+  margin-top: 1lh;
   margin-bottom: 0;
   text-decoration: underline;
 }

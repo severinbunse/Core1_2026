@@ -1,9 +1,3 @@
-// Site index (left) and student list (right), shared by every page.
-// To add a page: give the item an href.
-// Each project has data-status="done", "current" or "upcoming".
-// Only list projects once they've been introduced in class; update the status as the semester goes on.
-// In-class activities go in the nested list under their assignment, by date.
-// Each project's list starts open; the "–" after its title closes it.
 
 const siteNav = `
 <nav id="index" class="site-nav">
@@ -77,12 +71,18 @@ const siteNav = `
       </details>
     </li>
 
-    <li class="project" data-status="current">
+    <li class="project" data-status="done">
       <details open>
         <summary><a class="project-title" href="project-5-js-clock.html">Project 5: JS Clock</a></summary>
         <ul class="activities">
           <li class="activity"><a href="exercise-apple-watch-clock.html">Exercise: Apple Watch Clock in Figma</a></li>
         </ul>
+      </details>
+    </li>
+
+    <li class="project" data-status="current">
+      <details open>
+        <summary><a class="project-title" href="project-6-instrument.html">Project 6: Instrument</a></summary>
       </details>
     </li>
 
@@ -112,7 +112,6 @@ const siteNav = `
 </nav>
 `;
 
-// Later, each name will switch the site to that student's CSS.
 const studentNav = `
 <nav id="students" class="site-nav student-nav">
 
@@ -141,19 +140,14 @@ const studentNav = `
 `;
 
 document.body.insertAdjacentHTML('afterbegin', siteNav);
-// Student list hidden for now; uncomment the next line to show it again
-// document.body.insertAdjacentHTML('beforeend', studentNav);
 
 const currentPage = location.pathname.split('/').pop() || 'index.html';
 
-// The home page opens the current project
-// (or the syllabus, if the current project doesn't have a page yet)
 if (currentPage === 'index.html') {
   const currentProject = document.querySelector('#index [data-status="current"] a.project-title');
   location.replace(currentProject ? currentProject.getAttribute('href') : 'syllabus.html');
 }
 
-// On phones the index is a menu: the button next to the title opens and closes it
 const navToggle = document.querySelector('#index .nav-toggle');
 navToggle.addEventListener('click', function () {
   const open = document.getElementById('index').classList.toggle('open');
@@ -161,15 +155,12 @@ navToggle.addEventListener('click', function () {
   navToggle.textContent = open ? 'Index \u2013' : 'Index +';
 });
 
-// Highlight the page you are on
 document.querySelectorAll('.site-nav a').forEach(function (link) {
   if (link.getAttribute('href') === currentPage) {
     link.setAttribute('aria-current', 'page');
   }
 });
 
-// Student stylesheets: on pages with data-themes on their <body> tag,
-// add ?theme=<first name> to the address to load themes/<first name>.css
 if (document.body.hasAttribute('data-themes')) {
   const theme = new URLSearchParams(location.search).get('theme');
   if (theme && /^[a-z]+$/.test(theme)) {
@@ -180,8 +171,6 @@ if (document.body.hasAttribute('data-themes')) {
   }
 }
 
-// Neko, the cat that follows your mouse (oneko.js)
-// To hide the cat on a page, add data-no-cat to its <body> tag
 if (!document.body.hasAttribute('data-no-cat')) {
   const neko = document.createElement('script');
   neko.src = 'js/oneko.js';
